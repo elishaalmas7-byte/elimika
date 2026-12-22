@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:,">
+  <title>Elimika - Jifunze kwa Furaha</title>
+  <style>
+    :root { --ink:#0f172a; --brand:#14b8a6; --gold:#fbbf24; }
+    body { margin:0; color:#1e293b; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background-color:#f4f7fb; background-image:
+      radial-gradient(circle at 12% 8%, rgba(20,184,166,.14), transparent 24rem),
+      radial-gradient(circle at 92% 18%, rgba(251,191,36,.13), transparent 22rem); }
+    button,input,textarea { font:inherit; }
+    button { cursor:pointer; }
+    .font-display { letter-spacing:-.025em; }
+    .glass { background:rgba(255,255,255,.78); backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,.82); }
+    .card { transition:.22s ease; }
+    .card:hover { transform:translateY(-4px); box-shadow:0 20px 38px -24px rgba(15,23,42,.38); }
+    .nav-active { background:white; color:#0f766e!important; box-shadow:0 6px 18px rgba(15,23,42,.12); }
+    .fade { animation:fade .35s ease both; }
+    @keyframes fade { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+    .progress-ring { transform:rotate(-90deg); }
+    .progress-ring circle { transition:stroke-dashoffset .6s ease; }
+    .confetti { position:fixed; width:8px;height:14px;border-radius:3px;z-index:100;animation:fall 1.8s linear forwards;pointer-events:none }
+    @keyframes fall { to{transform:translateY(100vh) rotate(720deg);opacity:0} }
+    *{box-sizing:border-box}
+    .hidden{display:none!important}.block{display:block}.inline-block{display:inline-block}.inline-flex{display:inline-flex}.flex{display:flex}    .grid{display:grid}.inline-grid{display:inline-grid}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.top-0{top:0}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.z-40{z-index:40}.z-50{z-index:50}.z-\[60\]{z-index:60}
+    .flex-col{flex-direction:column}.flex-1{flex:1}.shrink-0{flex-shrink:0}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.place-items-center{place-items:center}.min-w-0{min-width:0}.min-h-screen{min-height:100vh}.w-full{width:100%}.w-7{width:1.75rem}.w-8{width:2rem}.w-11{width:2.75rem}.w-14{width:3.5rem}.w-28{width:7rem}.w-52{width:13rem}.w-1\/5{width:20%}.w-\[72\%\]{width:72%}.h-full{height:100%}.h-2{height:.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-11{height:2.75rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-28{height:7rem}.h-52{height:13rem}.max-w-sm{max-width:24rem}.max-w-md{max-width:28rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-28{max-width:7rem}.mx-auto{margin-left:auto;margin-right:auto}.mr-3{margin-right:.75rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-3{margin-bottom:.75rem}
+    .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-3>*+*{margin-top:.75rem}.space-y-5>*+*{margin-top:1.25rem}
+    .p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-3{padding-bottom:.75rem}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-\[2\.5rem\]{border-radius:2.5rem}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-dashed{border-style:dashed}.border-slate-200{border-color:#e2e8f0}.border-slate-300{border-color:#cbd5e1}.border-emerald-100{border-color:#d1fae5}.border-emerald-400{border-color:#34d399}.border-rose-400{border-color:#fb7185}.border-white\/10{border-color:rgba(255,255,255,.1)}.border-yellow-300{border-color:#fde047}.border-yellow-300\/30{border-color:rgba(253,224,71,.3)}
+    .bg-white{background:#fff}.bg-slate-100{background:#f1f5f9}.bg-slate-900{background:#0f172a}.bg-slate-950\/50{background:rgba(2,6,23,.5)}.bg-white\/10{background:rgba(255,255,255,.10)}.bg-white\/15{background:rgba(255,255,255,.15)}.bg-white\/80{background:rgba(255,255,255,.8)}.bg-yellow-300\/10{background:rgba(253,224,71,.10)}.bg-teal-100{background:#ccfbf1}.bg-teal-300\/20{background:rgba(94,234,212,.2)}.bg-teal-400{background:#2dd4bf}.bg-teal-500{background:#14b8a6}.bg-teal-600{background:#0d9488}.bg-indigo-100{background:#e0e7ff}.bg-indigo-400{background:#818cf8}.bg-amber-100{background:#fef3c7}.bg-amber-400{background:#fbbf24}.bg-rose-100{background:#ffe4e6}.bg-rose-400{background:#fb7185}.bg-emerald-50{background:#ecfdf5}.bg-emerald-100{background:#d1fae5}.bg-sky-100{background:#e0f2fe}.bg-sky-400{background:#38bdf8}.bg-purple-100{background:#f3e8ff}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-from),var(--tw-to))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-from),var(--tw-to))}.from-yellow-300{--tw-from:#fde047}.from-emerald-400{--tw-from:#34d399}.from-teal-400{--tw-from:#2dd4bf}.to-amber-500{--tw-to:#f59e0b}.to-teal-600{--tw-to:#0d9488}.to-emerald-500{--tw-to:#10b981}
+    .text-white{color:#fff}.text-slate-300{color:#cbd5e1}.text-slate-400{color:#94a3b8}.text-slate-500{color:#64748b}.text-slate-700{color:#334155}.text-slate-800{color:#1e293b}.text-slate-900{color:#0f172a}.text-teal-100{color:#ccfbf1}.text-teal-600{color:#0d9488}.text-teal-700{color:#0f766e}.text-teal-800{color:#115e59}.text-white\/85{color:rgba(255,255,255,.85)}.text-yellow-200{color:#fef08a}.text-indigo-600{color:#4f46e5}.text-indigo-700{color:#4338ca}.text-indigo-800{color:#3730a3}.text-amber-600{color:#d97706}.text-amber-700{color:#b45309}.text-amber-800{color:#92400e}.text-emerald-700{color:#047857}.text-emerald-800{color:#065f46}.text-rose-500{color:#f43f5e}.text-rose-600{color:#e11d48}.text-rose-700{color:#be123c}.text-sky-700{color:#0369a1}.text-purple-700{color:#7e22ce}.text-blue-100{color:#dbeafe}
+    .text-left{text-align:left}.text-center{text-align:center}.text-xs{font-size:.75rem}.text-sm{font-size:.875rem}.text-xl{font-size:1.25rem}.text-2xl{font-size:1.5rem}.text-3xl{font-size:1.875rem}.text-4xl{font-size:2.25rem}.text-5xl{font-size:3rem}.text-7xl{font-size:4.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-black{font-weight:900}.leading-none{line-height:1}.leading-7{line-height:1.75rem}.line-through{text-decoration-line:line-through}.shadow-lg{box-shadow:0 10px 20px -12px rgba(15,23,42,.38)}.shadow-2xl{box-shadow:0 25px 50px -20px rgba(15,23,42,.45)}.backdrop-blur-sm{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.outline-none{outline:none}.transition{transition:.2s ease}.absolute.-right-16{right:-4rem}.absolute.-top-16{top:-4rem}.absolute.inset-0{inset:0}.-translate-x-1\/2{transform:translateX(-50%)}
+    .hover\:bg-slate-800:hover{background:#1e293b}.hover\:bg-white\/20:hover{background:rgba(255,255,255,.2)}.hover\:border-teal-400:hover{border-color:#2dd4bf}.hover\:scale-110:hover{transform:scale(1.1)}
+    .aspect-square{aspect-ratio:1/1}.opacity-0{opacity:0}.scale-0{transform:scale(0)}button:disabled{cursor:default}input:focus,textarea:focus{box-shadow:0 0 0 3px rgba(20,184,166,.2);border-color:#14b8a6}.no-scrollbar{scrollbar-width:none}.no-scrollbar::-webkit-scrollbar{display:none}
+    @media(min-width:640px){.sm\:block{display:block}.sm\:flex{display:flex}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:p-10{padding:2.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-4xl{font-size:2.25rem}.sm\:w-72{width:18rem}}
+    @media(min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(min-width:1024px){.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-\[1\.45fr_1fr\]{grid-template-columns:1.45fr 1fr}.lg\:grid-cols-\[1\.55fr_1fr\]{grid-template-columns:1.55fr 1fr}}
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen">
+  <header class="sticky top-0 z-40 text-white border-b border-white/10 shadow-2xl" style="background:linear-gradient(120deg,#09152c,#10345d 58%,#0b716f)">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="h-16 flex items-center justify-between gap-3">
+        <button onclick="showView('home')" class="flex items-center gap-3">
+          <span class="grid place-items-center w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-300 to-amber-500 text-slate-900 shadow-lg font-black text-xl">E</span>
+          <span class="text-left">
+            <strong class="font-display block text-xl leading-none">Elimika</strong>
+            <small class="text-[11px] text-teal-100">Jifunze • Cheza • Shinda</small>
+          </span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="showView('premium')" class="hidden sm:flex items-center gap-2 rounded-xl border border-yellow-300/30 bg-yellow-300/10 px-3 py-2 text-xs font-bold text-yellow-200">⭐ Premium</button>
+          <button onclick="openProfile()" class="flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 px-2.5 py-1.5 border border-white/10">
+            <span id="headerAvatar" class="text-xl">🦁</span>
+            <span id="headerName" class="hidden sm:block max-w-28 truncate text-sm font-bold">Asha</span>
+          </button>
+        </div>
+      </div>
+      <nav class="flex gap-1 overflow-x-auto pb-3 no-scrollbar">
+        <button data-view="home" onclick="showView('home')" class="nav-active whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold text-white/85">🏠 Nyumbani</button>
+        <button data-view="study" onclick="showView('study')" class="whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold text-white/85">📚 Masomo</button>
+        <button data-view="quiz" onclick="showView('quiz')" class="whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold text-white/85">🎯 Changamoto</button>
+        <button data-view="game" onclick="showView('game')" class="whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold text-white/85">🫧 Game</button>
+        <button data-view="notebook" onclick="showView('notebook')" class="whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold text-white/85">✍️ Daftari</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <section id="view-home" class="fade space-y-5">
+      <div class="glass rounded-[2rem] p-5 sm:p-7 overflow-hidden relative">
+        <div class="absolute -right-16 -top-16 w-52 h-52 rounded-full bg-teal-300/20"></div>
+        <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-amber-100 text-amber-800 px-3 py-1 text-xs font-extrabold">🔥 Siku mfululizo <span id="streakText">0</span></div>
+            <h1 class="font-display text-3xl sm:text-4xl font-black mt-3">Habari, <span id="welcomeName">Asha</span>! 👋</h1>
+            <p class="text-slate-500 mt-1">Leo ni siku nzuri ya kujifunza kitu kipya.</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <div class="relative w-28 h-28">
+              <svg class="progress-ring w-28 h-28" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="51" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+                <circle id="goalRing" cx="60" cy="60" r="51" fill="none" stroke="#14b8a6" stroke-width="10" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="112"/>
+              </svg>
+              <div class="absolute inset-0 grid place-items-center text-center">
+                <div><strong id="goalPercent" class="block text-xl font-black">65%</strong><small class="text-[10px] text-slate-500">Lengo la leo</small></div>
+              </div>
+            </div>
+            <button onclick="showView('study')" class="bg-slate-900 hover:bg-slate-800 text-white rounded-2xl px-5 py-3 font-bold shadow-lg">Anza Kujifunza →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="card glass rounded-3xl p-5">
+          <div class="flex items-center justify-between"><span class="grid place-items-center w-11 h-11 rounded-2xl bg-indigo-100 text-xl">🚀</span><span class="text-xs font-bold text-indigo-600">LEVEL</span></div>
+          <strong id="levelValue" class="block font-display text-3xl mt-4">1</strong><p class="text-xs text-slate-500 mt-1">Usafiri wa kujifunza</p>
+        </article>
+        <article class="card glass rounded-3xl p-5">
+          <div class="flex items-center justify-between"><span class="grid place-items-center w-11 h-11 rounded-2xl bg-amber-100 text-xl">⚡</span><span class="text-xs font-bold text-amber-600">XP</span></div>
+          <strong id="xpValue" class="block font-display text-3xl mt-4">0</strong><p class="text-xs text-slate-500 mt-1">Pointi za jumla</p>
+        </article>
+        <article class="card glass rounded-3xl p-5">
+          <div class="flex items-center justify-between"><span class="grid place-items-center w-11 h-11 rounded-2xl bg-teal-100 text-xl">🎯</span><span class="text-xs font-bold text-teal-600">USAHIHI</span></div>
+          <strong id="accuracyValue" class="block font-display text-3xl mt-4">—</strong><p class="text-xs text-slate-500 mt-1">Usahihi wa majibu</p>
+        </article>
+        <article class="card glass rounded-3xl p-5">
+          <div class="flex items-center justify-between"><span class="grid place-items-center w-11 h-11 rounded-2xl bg-rose-100 text-xl">🫧</span><span class="text-xs font-bold text-rose-600">GAME</span></div>
+          <strong id="gameLevelValue" class="block font-display text-3xl mt-4">1</strong><p class="text-xs text-slate-500 mt-1">Bubbles level</p>
+        </article>
+      </div>
+
+      <div class="grid lg:grid-cols-[1.55fr_1fr] gap-5">
+        <article class="glass rounded-[2rem] p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-5">
+            <div><p class="text-xs font-bold text-teal-600">CONTINUE LEARNING</p><h2 class="font-display text-xl font-black">Endelea ulipoachia</h2></div>
+            <button onclick="showView('study')" class="text-sm font-bold text-teal-700">Ona yote →</button>
+          </div>
+          <button onclick="showView('study')" class="card w-full text-left rounded-3xl p-4 sm:p-5 border border-slate-200 bg-white/80 flex items-center gap-4">
+            <span class="grid shrink-0 place-items-center w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-2xl shadow-lg">🌍</span>
+            <div class="flex-1 min-w-0"><span class="text-xs font-bold text-emerald-700">JIOGRAFIA • DARASA LA 5</span><h3 class="font-display font-black truncate mt-1">Uhifadhi wa Mazingira</h3><div class="mt-3 h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full w-[72%] rounded-full bg-gradient-to-r from-teal-400 to-emerald-500"></div></div></div>
+            <span class="hidden sm:grid place-items-center w-11 h-11 rounded-full bg-slate-900 text-white">→</span>
+          </button>
+        </article>
+        <article class="glass rounded-[2rem] p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4"><h2 class="font-display text-xl font-black">Malengo ya leo</h2><span id="weeklyCount" class="text-xs font-bold rounded-full bg-teal-100 text-teal-700 px-3 py-1">0/4</span></div>
+          <div id="weeklyGoals" class="space-y-3"></div>
+        </article>
+      </div>
+
+      <article class="glass rounded-[2rem] p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4"><div><p class="text-xs font-bold text-amber-600">QUICK PLAY</p><h2 class="font-display text-xl font-black">Changamoto za leo</h2></div></div>
+        <div id="challengeList" class="grid md:grid-cols-3 gap-3"></div>
+      </article>
+    </section>
+
+    <section id="view-study" class="hidden fade space-y-5">
+      <div class="glass rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div><p class="text-xs font-bold text-teal-600">MALANGU YA SOMO</p><h1 class="font-display text-3xl font-black">Masomo</h1></div>
+        <input id="studySearch" oninput="renderSubjects()" type="search" placeholder="🔍 Tafuta somo..." class="w-full sm:w-72 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-teal-400">
+      </div>
+      <div id="subjectGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="view-quiz" class="hidden fade space-y-5">
+      <div class="glass rounded-[2rem] p-5 sm:p-8 max-w-3xl mx-auto">
+        <div id="quizIntro">
+          <div class="text-center"><span class="inline-block rounded-full bg-indigo-100 text-indigo-700 px-3 py-1 text-xs font-extrabold">CHANGAMOTO YA SIKU</span>          <h1 class="font-display text-3xl font-black mt-3">Pima Maarifa Yako</h1><p class="text-sm text-slate-500 mt-1">Chagua somo, jibu maswali 5 na soma maelezo ya kila jibu.</p></div>
+          <div id="quizSubjects" class="grid sm:grid-cols-2 gap-3 mt-6"></div>
+        </div>
+        <div id="quizPlay" class="hidden">
+          <div class="flex items-center justify-between text-sm"><button onclick="exitQuiz()" class="font-bold text-slate-500">← Rudi</button><span id="quizCount" class="font-bold text-teal-700">1 / 5</span></div>
+          <div class="h-2 bg-slate-100 rounded-full mt-4 overflow-hidden"><div id="quizProgress" class="h-full w-1/5 bg-gradient-to-r from-teal-400 to-emerald-500 rounded-full"></div></div>
+          <h2 id="quizQuestion" class="font-display text-2xl font-black mt-7"></h2>
+          <div id="quizOptions" class="space-y-3 mt-5"></div>
+          <p id="quizFeedback" class="hidden rounded-2xl bg-teal-50 border border-teal-100 p-4 text-sm leading-6 mt-4"></p>
+          <button id="nextQuizBtn" onclick="nextQuestion()" class="hidden mt-4 rounded-2xl bg-slate-900 text-white px-5 py-3 font-bold">Swali linalofuata →</button>
+        </div>
+        <div id="quizResult" class="hidden text-center py-8">
+          <div id="resultIcon" class="text-7xl">🏆</div><h2 class="font-display text-3xl font-black mt-4">Kazi nzuri!</h2><p id="resultText" class="text-slate-500 mt-2"></p>
+          <div class="flex justify-center gap-3 mt-6"><button onclick="resetQuiz()" class="rounded-2xl bg-slate-900 text-white px-5 py-3 font-bold">Jaribu tena</button><button onclick="showView('home')" class="rounded-2xl bg-teal-100 text-teal-800 px-5 py-3 font-bold">Nyumbani</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-game" class="hidden fade">
+      <div class="glass rounded-[2rem] p-5 sm:p-7 text-center">
+        <div class="inline-flex items-center gap-2 rounded-full bg-rose-100 text-rose-700 px-3 py-1 text-xs font-extrabold">🫧 VIPUTO VYA MAAHIRI</div>
+        <h1 class="font-display text-3xl font-black mt-3">Unganisha rangi</h1>
+        <p class="text-sm text-slate-500 mt-1">Gusa kikundi cha viputo 3 au zaidi vya rangi moja. Chagua kwa busara—una mipigo 12.</p>
+        <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto">
+          <div class="rounded-2xl bg-slate-900 text-white p-4"><small class="text-slate-400">LEVEL</small><strong id="bubbleLevel" class="block text-2xl">1</strong></div>
+          <div class="rounded-2xl bg-amber-100 p-4"><small class="text-amber-700">ALAMA</small><strong id="bubbleScore" class="block text-2xl text-amber-800">0</strong></div>
+          <div class="rounded-2xl bg-teal-100 p-4"><small class="text-teal-700">MIPIGO</small><strong id="bubbleMoves" class="block text-2xl text-teal-800">12</strong></div>
+          <div class="rounded-2xl bg-indigo-100 p-4"><small class="text-indigo-700">BEST</small><strong id="bubbleBest" class="block text-2xl text-indigo-800">0</strong></div>
+        </div>
+        <div id="bubbleBoard" class="mt-6 mx-auto max-w-md grid grid-cols-7 gap-2 rounded-[2rem] bg-slate-900 p-4 sm:p-6 shadow-2xl"></div>
+        <button onclick="resetBubbles()" class="mt-5 rounded-2xl border border-slate-200 bg-white px-5 py-3 font-bold">🔄 Anza upya</button>
+      </div>
+    </section>
+
+    <section id="view-notebook" class="hidden fade">
+      <div class="grid lg:grid-cols-[1.45fr_1fr] gap-5">
+        <article class="glass rounded-[2rem] p-5 sm:p-6">
+          <p class="text-xs font-bold text-teal-600">DAFTARI LENTANGAZI</p><h1 class="font-display text-3xl font-black">Andika leo</h1>
+          <input id="noteTitle" placeholder="Kichwa cha kazi..." class="mt-5 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 font-bold outline-none focus:ring-2 focus:ring-teal-400">
+          <textarea id="noteBody" oninput="updateWords()" rows="10" placeholder="Anza kuandika..." class="mt-3 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 leading-7 outline-none focus:ring-2 focus:ring-teal-400"></textarea>
+          <div class="mt-3 flex items-center justify-between"><span id="wordCount" class="text-xs font-bold text-slate-500">0 maneno</span><button onclick="saveNote()" class="rounded-2xl bg-teal-600 text-white px-5 py-3 text-sm font-bold shadow-lg">💾 Hifadhi</button></div>
+        </article>
+        <article class="glass rounded-[2rem] p-5 sm:p-6"><h2 class="font-display text-xl font-black">Kazi zako</h2><div id="savedNotes" class="mt-4 space-y-3"></div></article>
+      </div>
+    </section>
+
+    <section id="view-premium" class="hidden fade">
+      <div class="max-w-4xl mx-auto rounded-[2.5rem] p-6 sm:p-10 text-white text-center shadow-2xl" style="background:linear-gradient(135deg,#312e81,#1d4ed8,#0d9488)">
+        <span class="text-5xl">⭐</span><h1 class="font-display text-4xl font-black mt-3">Elimika Premium</h1><p class="text-blue-100 mt-2">Fungua levels zote, game na ripoti kamili.</p>
+        <div class="grid sm:grid-cols-3 gap-3 mt-7 text-left">
+          <div class="rounded-2xl bg-white/10 p-4"><strong>Mwanafunzi</strong><p class="text-2xl font-black mt-2">TSh 2,000</p></div>
+          <div class="rounded-2xl border-2 border-yellow-300 bg-white/15 p-4"><strong>Familia ⭐</strong><p class="text-2xl font-black mt-2">TSh 4,000</p></div>
+          <div class="rounded-2xl bg-white/10 p-4"><strong>Mwaka Mzima</strong><p class="text-2xl font-black mt-2">TSh 30,000</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm grid place-items-center p-4">
+    <div class="glass max-w-sm w-full rounded-[2rem] p-6">
+      <div class="flex items-center justify-between"><h2 class="font-display text-xl font-black">Chagua mwanafunzi</h2><button onclick="closeProfile()" class="text-2xl text-slate-400">×</button></div>
+      <div class="grid grid-cols-2 gap-3 mt-5">
+        <button onclick="setProfile('Asha','🦁')" class="rounded-2xl border border-slate-200 bg-white p-4 font-bold">🦁<span class="block mt-1">Asha</span></button>
+        <button onclick="setProfile('Juma','🦒')" class="rounded-2xl border border-slate-200 bg-white p-4 font-bold">🦒<span class="block mt-1">Juma</span></button>
+      </div>
+    </div>
+  </div>
+  <div id="lessonModal" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm grid place-items-center p-4">
+        <article class="glass max-w-md w-full rounded-[2rem] p-6">
+          <div class="flex items-center justify-between gap-3"><span id="lessonSubject" class="text-xs font-extrabold text-teal-700"></span><button onclick="closeLesson()" class="text-2xl text-slate-400" aria-label="Funga somo">×</button></div>
+          <h2 id="lessonTitle" class="font-display text-2xl font-black mt-3"></h2>
+          <p id="lessonSummary" class="text-sm leading-7 text-slate-600 mt-3"></p>
+          <ul id="lessonPoints" class="mt-4 space-y-3 text-sm text-slate-700"></ul>
+          <button onclick="startQuiz(lessonKey)" class="mt-5 w-full rounded-2xl bg-teal-600 text-white px-5 py-3 font-bold">Jipime kwa maswali →</button>
+        </article>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] rounded-2xl bg-slate-900 text-white px-5 py-3 text-sm font-bold shadow-2xl"></div>
+
+  <script>
+    function readState(){
+      try { const saved=JSON.parse(localStorage.getItem('elimika-ui')||'{}'); return saved&&typeof saved==='object'?saved:{}; }
+      catch(error){ return {}; }
+    }
+    const state = readState();
+    const app = {
+      name:typeof state.name==='string'?state.name:'Asha',
+      avatar:typeof state.avatar==='string'?state.avatar:'🦁',
+      xp:Number.isFinite(state.xp)?state.xp:0,
+      gameLevel:Number.isFinite(state.gameLevel)?state.gameLevel:1,
+      answers:Number.isFinite(state.answers)?state.answers:0,
+      correct:Number.isFinite(state.correct)?state.correct:0,
+      streak:Number.isFinite(state.streak)?state.streak:0,
+      lastDay:typeof state.lastDay==='string'?state.lastDay:'',
+      lessons:Array.isArray(state.lessons)?state.lessons:[],
+      quizzes:Number.isFinite(state.quizzes)?state.quizzes:0,
+      words:Number.isFinite(state.words)?state.words:0,
+      best:Number.isFinite(state.best)?state.best:0,
+      gameScore:Number.isFinite(state.gameScore)?state.gameScore:0
+    };
+    const dayKey=new Date().toISOString().slice(0,10);
+    const yesterdayKey=new Date(Date.now()-86400000).toISOString().slice(0,10);
+    let daily=state.dayKey===dayKey&&state.daily&&typeof state.daily==='object'?state.daily:{lesson:false,quiz:false,game:false,writing:false};
+    function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+    function touchActivity(kind){
+      if(app.lastDay!==dayKey){app.streak=app.lastDay===yesterdayKey?app.streak+1:1;app.lastDay=dayKey}
+      if(kind)daily[kind]=true;
+      save();renderWeekly();refreshProfile();
+    }
+    function save(){ localStorage.setItem('elimika-ui',JSON.stringify({...app,dayKey,daily})); }
+    function showView(v){
+      document.querySelectorAll('main section[id^="view-"]').forEach(s=>s.classList.add('hidden'));
+      document.getElementById('view-'+v).classList.remove('hidden');
+      document.querySelectorAll('nav [data-view]').forEach(b=>b.classList.toggle('nav-active',b.dataset.view===v));
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function openProfile(){document.getElementById('profileModal').classList.remove('hidden')}
+    function closeProfile(){document.getElementById('profileModal').classList.add('hidden')}
+    function setProfile(name,avatar){app.name=name;app.avatar=avatar;save();refreshProfile();closeProfile();toast('👋 Karibu, '+name)}
+    function refreshProfile(){
+      const accuracy=app.answers?Math.round(app.correct/app.answers*100)+'%':'—';
+      document.getElementById('headerName').textContent=app.name;document.getElementById('headerAvatar').textContent=app.avatar;document.getElementById('welcomeName').textContent=app.name;
+      document.getElementById('xpValue').textContent=app.xp.toLocaleString();document.getElementById('levelValue').textContent=1+Math.floor(app.xp/100);document.getElementById('accuracyValue').textContent=accuracy;
+      document.getElementById('gameLevelValue').textContent=app.gameLevel;document.getElementById('bubbleLevel').textContent=app.gameLevel;
+      document.getElementById('bubbleBest').textContent=app.best;document.getElementById('streakText').textContent=app.lastDay===dayKey||app.lastDay===yesterdayKey?app.streak:0;
+      const done=Object.values(daily).filter(Boolean).length,percent=Math.round(done/4*100);
+      document.getElementById('goalPercent').textContent=percent+'%';document.getElementById('goalRing').style.strokeDashoffset=String(320*(1-percent/100));
+    }
+    function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.add('hidden'),2600)}
+    function confetti(){
+      const colors=['#14b8a6','#fbbf24','#fb7185','#60a5fa','#a78bfa'];
+      for(let i=0;i<35;i++){const e=document.createElement('i');e.className='confetti';e.style.left=(Math.random()*100)+'vw';e.style.top=(-20-Math.random()*30)+'px';e.style.background=colors[i%colors.length];e.style.animationDelay=(Math.random()*0.35)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+    }
+
+    const subjects=[
+      ['📚','Kiswahili','Nahau, sarufi na uakifishaji','bg-purple-100 text-purple-700'],
+      ['➗','Hisabati','Sehemu, eneo na hesabu','bg-rose-100 text-rose-700'],
+      ['🌍','Jiografia','Ramani na mazingira','bg-emerald-100 text-emerald-700'],
+      ['🔬','Sayansi','Maada, afya na mimea','bg-sky-100 text-sky-700'],
+      ['🎨','Sanaa','Rangi, muziki na michezo','bg-amber-100 text-amber-700']
+    ];
+    const lessons={
+      'Kiswahili':{title:'Methali na nahau',summary:'Methali ni semi fupi zenye mafunzo. Nahau ni fungu la maneno lenye maana maalum isiyotokana moja kwa moja na maana ya kila neno.',points:['Haba na haba hujaza kibaba: juhudi ndogo huleta mafanikio.','Kujifunga kibwebwe: kufanya jambo kwa bidii.','Ngoja ngoja huumiza matumbo: usiahirishe jambo muhimu.']},
+      'Hisabati':{title:'Sehemu (fractions)',summary:'Sehemu huonyesha kipande cha kitu kizima. Namba ya juu ni numereta; namba ya chini ni denominata.',points:['Denominata zikilingana, jumlisha numereta tu.','Sehemu sawa: 1/2 = 2/4 = 4/8.','Kurahisisha: gawanya numereta na denominata kwa namba ileile.']},
+      'Jiografia':{title:'Ramani na dira',summary:'Ramani ni mchoro wa eneo kwa kipimo kidogo. Dira hutusaidia kutambua mielekeo na kusoma ramani.',points:['Pande kuu: Kaskazini, Kusini, Mashariki na Magharibi.','Jua huchomoza Mashariki na kuzama Magharibi.','Ramani huwa na kichwa, ufunguo, kipimo na dira.']},
+      'Sayansi':{title:'Hali tatu za maada',summary:'Maada ni kitu chenye uzito na kinachochukua nafasi. Joto linaweza kubadilisha maada kutoka hali moja kwenda nyingine.',points:['Yabisi huhifadhi umbo lake.','Kimiminika huchukua umbo la chombo.','Gesi husambaa na kujaza nafasi iliyopo.']},
+      'Sanaa':{title:'Rangi za msingi',summary:'Rangi za msingi zinaweza kuchanganywa ili kupata rangi za upili.',points:['Rangi za msingi ni nyekundu, njano na bluu.','Bluu + njano = kijani.','Nyekundu + njano = machungwa; nyekundu + bluu = zambarau.']}
+    };
+    let lessonKey='Kiswahili';
+    function openLesson(subject){
+      lessonKey=subject;const lesson=lessons[subject];if(!lesson)return;
+      document.getElementById('lessonSubject').textContent=subject.toUpperCase()+' • DARASA LA 5';
+      document.getElementById('lessonTitle').textContent=lesson.title;document.getElementById('lessonSummary').textContent=lesson.summary;
+      document.getElementById('lessonPoints').innerHTML=lesson.points.map(point=>`<li class="flex gap-2"><span class="text-teal-600 font-black">✓</span><span>${escapeHTML(point)}</span></li>`).join('');
+      document.getElementById('lessonModal').classList.remove('hidden');touchActivity('lesson');
+    }
+    function closeLesson(){document.getElementById('lessonModal').classList.add('hidden')}
+    function renderSubjects(){
+      const q=document.getElementById('studySearch').value.toLowerCase();
+      document.getElementById('subjectGrid').innerHTML=subjects.filter(s=>s.join(' ').toLowerCase().includes(q)).map((s,i)=>`
+        <article class="card glass rounded-3xl p-5">
+          <span class="grid place-items-center w-14 h-14 rounded-2xl ${s[3]} text-2xl">${s[0]}</span>
+          <h3 class="font-display text-xl font-black mt-4">${s[1]}</h3><p class="text-sm text-slate-500 mt-1">${s[2]}</p>
+          <button onclick="openLesson('${s[1]}')" class="mt-5 w-full rounded-2xl border border-slate-200 bg-white py-3 text-sm font-bold hover:border-teal-400">Fungua somo →</button>
+        </article>`).join('');
+    }
+
+    const weekly=[['Soma somo','lesson'],['Kamilisha jaribio','quiz'],['Cheza mchezo','game'],['Andika daftari','writing']];
+    function renderWeekly(){
+      const done=weekly.filter(([,key])=>daily[key]).length;
+      document.getElementById('weeklyCount').textContent=`${done}/${weekly.length}`;
+      document.getElementById('weeklyGoals').innerHTML=weekly.map(([label,key])=>{const complete=!!daily[key];return `<div class="flex items-center gap-3"><span class="grid place-items-center w-7 h-7 rounded-full ${complete?'bg-teal-500 text-white':'border-2 border-slate-200 text-slate-300'}">${complete?'✓':''}</span><span class="text-sm font-bold ${complete?'text-slate-400 line-through':'text-slate-700'}">${label}</span></div>`}).join('');
+    }
+    const challenges=[
+      ['🌍','Jiografia','Ramani na dira','+10 XP'],
+      ['➗','Hisabati','Sehemu','+10 XP'],
+      ['🔬','Sayansi','Hali za maada','+10 XP']
+    ];
+    function renderChallenges(){
+      document.getElementById('challengeList').innerHTML=challenges.map(c=>`<button onclick="showView('quiz');startQuiz('${c[1]}')" class="card text-left rounded-2xl border border-slate-200 bg-white p-4"><div class="flex items-start justify-between"><span class="text-2xl">${c[0]}</span><span class="rounded-full bg-amber-100 text-amber-700 px-2 py-1 text-[10px] font-black">${c[3]} kwa jibu sahihi</span></div><small class="block text-teal-700 font-bold mt-3">${c[1]}</small><strong class="block text-sm mt-1">${c[2]}</strong></button>`).join('');
+    }
+
+    const questionBank={
+      'Kiswahili':[
+        {q:'Methali "Haba na haba hujaza kibaba" hufundisha nini?',o:['Juhudi ndogo huleta mafanikio','Usifanye kazi','Kibaba ni chombo cha maji','Kila kitu kifanyike haraka'],a:0,e:'Methali hii inahimiza kufanya juhudi kidogo kidogo.'},
+        {q:'Nahau "kujifunga kibwebwe" ina maana gani?',o:['Kuvaa nguo mpya','Kufanya bidii sana','Kufunga mlango','Kusafiri mbali'],a:1,e:'Kujifunga kibwebwe ni kujitahidi kwa nguvu.'},
+        {q:'Ni alama ipi hutumika mwisho wa swali?',o:['Nukta','Mkato','Alama ya kuuliza','Alama ya mshangao'],a:2,e:'Swali huishia kwa alama ya kuuliza (?).'},
+        {q:'Wingi wa neno "kitabu" ni upi?',o:['Vitabu','Makitabu','Zitabu','Kitabu'],a:0,e:'Kitabu hubadilika kuwa vitabu katika wingi.'},
+        {q:'Kisawe cha neno "haraka" ni kipi?',o:['Polepole','Upesi','Kesho','Mbali'],a:1,e:'Upesi na haraka yana maana inayokaribiana.'},
+        {q:'Sentensi ipi imeandikwa kwa usahihi?',o:['je, juma yuko dodoma.','Je, Juma yuko Dodoma?','Je juma yuko Dodoma!','je Juma yuko dodoma?'],a:1,e:'Mwanzo wa sentensi na majina maalum huanza kwa herufi kubwa.'}
+      ],
+      'Hisabati':[
+        {q:'½ + ½ ni sawa na nini?',o:['¼','½','1','2'],a:2,e:'Nusu moja na nusu nyingine hukamilisha kitu kizima.'},
+        {q:'Eneo la mstatili wa mita 6 kwa 4 ni kiasi gani?',o:['10 m²','20 m²','24 m²','28 m²'],a:2,e:'Eneo = urefu × upana, kwa hiyo 6 × 4 = 24 m².'},
+        {q:'3/8 + 2/8 ni sawa na nini?',o:['5/8','5/16','1/8','6/8'],a:0,e:'Denominata zikilingana, jumlisha numereta: 3 + 2 = 5.'},
+        {q:'Mzingo wa mraba wenye upande wa mita 5 ni upi?',o:['10 m','15 m','20 m','25 m'],a:2,e:'Mzingo wa mraba = 4 × upande = 4 × 5 = 20 m.'},
+        {q:'25% ya 200 ni ngapi?',o:['25','40','50','75'],a:2,e:'25% ni robo; robo ya 200 ni 50.'},
+        {q:'48 ÷ 6 ni ngapi?',o:['6','7','8','9'],a:2,e:'Kwa kuwa 6 × 8 = 48, basi 48 ÷ 6 = 8.'}
+      ],
+      'Jiografia':[
+        {q:'Jua huchomoza upande gani?',o:['Mashariki','Magharibi','Kaskazini','Kusini'],a:0,e:'Jua huchomoza Mashariki na kuzama Magharibi.'},
+        {q:'Ramani hutumika hasa kwa kazi gani?',o:['Kupima joto','Kuonyesha eneo kwa mchoro','Kupima uzito','Kutabiri mitihani'],a:1,e:'Ramani huonyesha eneo kwa kipimo kidogo.'},
+        {q:'Ufunguo wa ramani hueleza nini?',o:['Alama zilizotumika','Jina la mchoraji','Hali ya hewa','Umbali wa mwezi'],a:0,e:'Ufunguo hueleza maana ya alama na rangi za ramani.'},
+        {q:'Ni kitendo gani husaidia kuzuia mmomonyoko wa udongo?',o:['Kukata miti yote','Kulima matuta na kupanda miti','Kuchoma nyasi','Kulima kando ya mto'],a:1,e:'Matuta na miti hupunguza kasi ya maji na kushikilia udongo.'},
+        {q:'Dira hutusaidia kujua nini?',o:['Mielekeo','Umri wa mtu','Kiasi cha mvua jana','Uzito wa mizigo'],a:0,e:'Dira huonyesha pande na mielekeo.'},
+        {q:'Ni ipi kati ya hizi ni rasilimali jadidifu?',o:['Makaa ya mawe','Mafuta ya petroli','Mwanga wa jua','Dhahabu'],a:2,e:'Mwanga wa jua huendelea kupatikana tena kiasili.'}
+      ],
+      'Sayansi':[
+        {q:'Mmea hufyonza maji kutoka ardhini kwa kutumia nini?',o:['Majani','Mizizi','Maua','Matunda'],a:1,e:'Mizizi hufyonza maji na madini kutoka ardhini.'},
+        {q:'Ni mfano upi wa hali ya yabisi?',o:['Mvuke','Maji','Barafu','Hewa'],a:2,e:'Barafu ina umbo lake, hivyo ni yabisi.'},
+        {q:'Mimea hutumia mwanga wa jua kutengeneza chakula kwa njia gani?',o:['Usanisinuru','Mmeng’enyo','Upumuaji pekee','Uvukizaji'],a:0,e:'Usanisinuru hutumia mwanga, maji na kaboni dayoksaidi kutengeneza chakula.'},
+        {q:'Kifaa gani hupima joto?',o:['Rula','Kipimajoto','Mizani','Dira'],a:1,e:'Kipimajoto hupima kiwango cha joto.'},
+        {q:'Ni kitendo gani husaidia kuzuia kuenea kwa vijidudu?',o:['Kunawa mikono kwa sabuni','Kushirikiana kikombe','Kula bila kunawa','Kuacha kufunika chakula'],a:0,e:'Kunawa mikono kwa sabuni huondoa vijidudu vinavyoweza kusababisha magonjwa.'},
+        {q:'Maji yakichemka na kuwa mvuke, yamebadilika kutoka nini kwenda nini?',o:['Gesi kwenda yabisi','Kimiminika kwenda gesi','Yabisi kwenda kimiminika','Gesi kwenda kimiminika'],a:1,e:'Joto hubadilisha maji ya kimiminika kuwa mvuke wa gesi.'}
+      ],
+      'Sanaa':[
+        {q:'Bluu ikichanganywa na njano hutoa rangi gani?',o:['Kijani','Machungwa','Zambarau','Kahawia'],a:0,e:'Bluu na njano hutoa rangi ya kijani.'},
+        {q:'Rangi zipi ni rangi za msingi?',o:['Kijani, zambarau, machungwa','Nyekundu, njano, bluu','Nyeusi, nyeupe, kijivu','Pink, kahawia, kijani'],a:1,e:'Nyekundu, njano na bluu ni rangi za msingi.'},
+        {q:'Kwa nini ni muhimu kupasha mwili moto kabla ya michezo?',o:['Kuzuia majeraha','Kuchoka haraka','Kupoteza maji','Kupunguza urefu'],a:0,e:'Mazoezi mepesi huandaa misuli na kusaidia kuzuia majeraha.'},
+        {q:'Ngoma na zeze ni mifano ya nini?',o:['Ala za muziki','Vifaa vya kupimia','Rangi za msingi','Vifaa vya ujenzi'],a:0,e:'Ngoma na zeze ni ala za muziki.'},
+        {q:'Uanamichezo bora huonyesha nini?',o:['Kuheshimu sheria na wachezaji','Kumlaumu mwamuzi','Kukataa matokeo','Kuwazomea wapinzani'],a:0,e:'Mwanamichezo bora huheshimu sheria na wengine.'},
+        {q:'Vitu vya mbali katika mchoro wa mandhari mara nyingi huchorwa vikiwa vipi?',o:['Vikubwa zaidi','Vidogo zaidi','Vikiwa na sauti','Vikiwa na mwanga'],a:1,e:'Vitu vidogo kwa mbali huonyesha mtazamo na kina.'}
+      ]
+    };
+    const allQuestions=Object.values(questionBank).flat();
+    let qi=0,score=0,quizData=[],quizSubject='Kiswahili',hasAnswered=false;
+    function shuffle(items){return items.map(item=>({item,sort:Math.random()})).sort((a,b)=>a.sort-b.sort).map(x=>x.item)}
+    function startQuiz(subject='Kiswahili'){
+      quizSubject=questionBank[subject]?subject:'all';
+      const pool=quizSubject==='all'?allQuestions:questionBank[quizSubject];
+      quizData=shuffle(pool).slice(0,5).map(q=>{const choices=shuffle(q.o.map((text,index)=>({text,correct:index===q.a})));return {...q,o:choices.map(c=>c.text),a:choices.findIndex(c=>c.correct)}});
+      qi=0;score=0;hasAnswered=false;closeLesson();
+      document.getElementById('quizIntro').classList.add('hidden');document.getElementById('quizResult').classList.add('hidden');document.getElementById('quizPlay').classList.remove('hidden');renderQuestion();
+    }
+    function renderQuestion(){
+      const q=quizData[qi];hasAnswered=false;document.getElementById('quizCount').textContent=(qi+1)+' / '+quizData.length;document.getElementById('quizProgress').style.width=(qi/quizData.length*100)+'%';document.getElementById('quizQuestion').textContent=q.q;
+      document.getElementById('quizFeedback').classList.add('hidden');document.getElementById('nextQuizBtn').classList.add('hidden');
+      document.getElementById('quizOptions').innerHTML=q.o.map((o,i)=>`<button onclick="answerQuiz(${i})" class="quiz-option w-full text-left rounded-2xl border-2 border-slate-200 bg-white px-4 py-4 font-bold hover:border-teal-400 transition"><span class="inline-grid place-items-center w-8 h-8 rounded-xl bg-slate-100 mr-3">${'ABCD'[i]}</span>${escapeHTML(o)}</button>`).join('');
+    }
+    function answerQuiz(i){
+      if(hasAnswered)return;hasAnswered=true;
+      const q=quizData[qi],correct=i===q.a,buttons=[...document.querySelectorAll('.quiz-option')];
+      buttons.forEach((b,j)=>{b.disabled=true;b.classList.remove('hover:border-teal-400');if(j===q.a)b.classList.add('border-emerald-400','bg-emerald-50');else if(j===i)b.classList.add('border-rose-400','bg-rose-50')});
+      app.answers++;if(correct){score++;app.correct++;app.xp+=10}
+      save();refreshProfile();
+      const feedback=document.getElementById('quizFeedback');feedback.textContent=(correct?'✅ Sahihi! ':'💡 Jibu sahihi: '+q.o[q.a]+'. ')+q.e;feedback.classList.remove('hidden');
+      document.getElementById('quizProgress').style.width=((qi+1)/quizData.length*100)+'%';
+      const next=document.getElementById('nextQuizBtn');next.textContent=qi+1===quizData.length?'Ona matokeo 🏁':'Swali linalofuata →';next.classList.remove('hidden');
+    }
+    function nextQuestion(){if(!hasAnswered)return;qi++;qi<quizData.length?renderQuestion():finishQuiz()}
+    function finishQuiz(){
+      if(score===quizData.length){app.xp+=20;confetti()}
+      app.quizzes++;touchActivity('quiz');document.getElementById('quizPlay').classList.add('hidden');document.getElementById('quizResult').classList.remove('hidden');
+      document.getElementById('resultIcon').textContent=score===5?'🏆':score>=3?'🎉':'💪';document.getElementById('resultText').textContent=`${quizSubject==='all'?'Masomo yote':quizSubject}: umepata ${score}/5 sahihi. Umepata ${score*10+(score===5?20:0)} XP.`;
+      save();refreshProfile();
+    }
+    function resetQuiz(){document.getElementById('quizIntro').classList.remove('hidden');document.getElementById('quizPlay').classList.add('hidden');document.getElementById('quizResult').classList.add('hidden')}
+    function exitQuiz(){resetQuiz()}
+
+    let bubbleMoves=12,bubbleScore=0,bubbleGrid=[];
+    function resetBubbles(){
+      bubbleMoves=12;bubbleScore=0;
+      const palette=['rose','teal','amber','indigo','sky'];bubbleGrid=Array.from({length:35},(_,i)=>palette[(Math.floor(i/7/2)+Math.floor(i%7/2))%palette.length]);
+      renderBubbleBoard();
+    }
+    function renderBubbleBoard(){
+      const classes={rose:'bg-rose-400',teal:'bg-teal-400',amber:'bg-amber-400',indigo:'bg-indigo-400',sky:'bg-sky-400'};
+      document.getElementById('bubbleMoves').textContent=bubbleMoves;document.getElementById('bubbleScore').textContent=bubbleScore;
+      document.getElementById('bubbleBoard').innerHTML=bubbleGrid.map((color,i)=>color?`<button aria-label="Kiputo ${color}" onclick="popBubble(${i})" class="bubble aspect-square rounded-full ${classes[color]} shadow-lg hover:scale-110 transition"></button>`:'<span></span>').join('');
+    }
+    function bubbleCluster(start){
+      const color=bubbleGrid[start];if(!color)return [];
+      const seen=new Set([start]),stack=[start];
+      while(stack.length){const i=stack.pop(),row=Math.floor(i/7),col=i%7,neighbors=[];
+        if(row>0)neighbors.push(i-7);if(row<4)neighbors.push(i+7);if(col>0)neighbors.push(i-1);if(col<6)neighbors.push(i+1);
+        for(const n of neighbors)if(!seen.has(n)&&bubbleGrid[n]===color){seen.add(n);stack.push(n)}
+      }
+      return [...seen];
+    }
+    function popBubble(index){
+      if(bubbleMoves<=0){toast('Mipigo zimeisha — anzisha mchezo upya.');return}
+      const cluster=bubbleCluster(index);
+      if(cluster.length<3){toast('Chagua viputo 3 au zaidi vilivyoungana vya rangi moja.');return}
+      bubbleMoves--;bubbleScore+=cluster.length*10;cluster.forEach(i=>bubbleGrid[i]=null);
+      if(bubbleScore>app.best){app.best=bubbleScore}
+      app.gameScore=bubbleScore;save();renderBubbleBoard();refreshProfile();
+      if(bubbleGrid.every(cell=>!cell)){
+        app.xp+=25;app.gameLevel++;touchActivity('game');confetti();toast('🎉 Umesafisha ubao! +25 XP');
+        setTimeout(resetBubbles,900);return;
+      }
+      if(bubbleMoves===0){toast('Mchezo umekwisha. Jaribu tena!')}
+    }
+
+    let notes=[];
+    try {const savedNotes=JSON.parse(localStorage.getItem('elimika-notes')||'[]');if(Array.isArray(savedNotes))notes=savedNotes.filter(n=>n&&typeof n.title==='string'&&typeof n.body==='string').slice(0,50)}
+    catch(error){notes=[]}
+    function updateWords(){const t=document.getElementById('noteBody').value.trim();document.getElementById('wordCount').textContent=(t?t.split(/\s+/).length:0)+' maneno'}
+    function saveNote(){
+      const title=document.getElementById('noteTitle').value.trim(),body=document.getElementById('noteBody').value.trim();if(!title||!body){toast('Jaza kichwa na maandishi');return}
+      notes.unshift({title,body,date:new Date().toLocaleDateString('en-GB')});notes=notes.slice(0,50);localStorage.setItem('elimika-notes',JSON.stringify(notes));
+      app.words+=body.trim().split(/\s+/).length;app.xp+=5;touchActivity('writing');
+      document.getElementById('noteTitle').value='';document.getElementById('noteBody').value='';updateWords();renderNotes();toast('💾 Kazi imehifadhiwa • +5 XP');confetti();
+    }
+    function renderNotes(){
+      document.getElementById('savedNotes').innerHTML=notes.length?notes.map((n,i)=>`<article class="rounded-2xl border border-slate-200 bg-white p-4"><div class="flex justify-between gap-3"><strong class="text-sm">${escapeHTML(n.title)}</strong><button onclick="deleteNote(${i})" class="text-rose-500" aria-label="Futa kazi">×</button></div><p class="text-xs text-slate-500 mt-1 line-clamp-2">${escapeHTML(n.body)}</p><small class="block text-[10px] text-slate-400 mt-2">${escapeHTML(n.date||'')}</small></article>`).join(''):'<p class="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-400">Bado hakuna kazi.</p>';
+    }
+    function deleteNote(i){notes.splice(i,1);localStorage.setItem('elimika-notes',JSON.stringify(notes));renderNotes();toast('Kazi imefutwa.')}
+
+    document.querySelectorAll('#quizSubjects')[0].innerHTML=`<button onclick="startQuiz('all')" class="card text-left rounded-2xl border border-slate-200 bg-white p-4"><strong>🌟 Changanya masomo</strong><small class="block text-slate-500 mt-1">Maswali kutoka masomo yote.</small></button>`+subjects.map(s=>`<button onclick="startQuiz('${s[1]}')" class="card text-left rounded-2xl border border-slate-200 bg-white p-4"><strong>${s[0]} ${s[1]}</strong><small class="block text-slate-500 mt-1">${s[2]}</small></button>`).join('');
+    document.getElementById('bubbleBest').textContent=app.best;
+    document.getElementById('bubbleLevel').textContent=app.gameLevel;
+    refreshProfile();renderSubjects();renderWeekly();renderChallenges();renderNotes();resetBubbles();
+  </script>
+</body>
+</html>
